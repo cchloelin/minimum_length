@@ -1,10 +1,11 @@
+# Use of personal blurring script as opposed to Gaussian blurring: scrapped due to computational costs. 
+
 import math
 import statistics
-from data_extraction import primordial_realization
-# ^ temporary, will be replaced with arbitrary power spectrum data later
+from data_extraction import initial_conditions
 
 blurring_radius = 120
-data = primordial_realization().tolist()
+data = initial_conditions().tolist()
 nearby_points = {}
 
 def blurring():

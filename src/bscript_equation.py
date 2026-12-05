@@ -1,8 +1,8 @@
+# Extraction of primordial power spectrum without the use of Gaussian blurring: scrapped due to computational costs.
+
 import numpy as np
 from blurring_script import blurring
-from gaussian_blurring import blurred_data
 from powerbox import get_power
-from scipy.interpolate import CubicSpline
 
 n = 10
 b_length = 200.0
@@ -29,6 +29,3 @@ primordial_values = (k_values**3 / (2 * np.pi**2)) * dimensionful_values
 # Fit the values to log-log space as convention
 log_k = np.log(k_values)
 log_p = np.log(primordial_values)
-
-# Use cubic spline interpolation to get the primordial power spectrum equation.
-primordial_equation = CubicSpline(log_k, log_p)

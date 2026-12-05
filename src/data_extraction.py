@@ -4,9 +4,10 @@ import numpy as np
 """Generate the initial conditions for inflation using the Bunch-Davies Spectrum."""
 def bunch_davies(k):
     return np.where(k > 0, 1.0 / (2.0 * k), 0.0)
+    # Depending on how inflation occurs, k might have to be scaled (1/2k is a direct implication of the MS-equation, which may or may not be employed. Ignored for now.)
 
 def initial_conditions():
-    b_length = 200.0 # in MPC
+    b_length = 200.0 # meters
 
     pb = pbox.PowerBox(
         N=256, # per dimension                     
@@ -35,4 +36,3 @@ def initial_conditions():
     return points_values
 
 #print(initial_conditions())
-## Values are too big currently, either scale down by 1e-5 or change units to be Hubble parameter (so smaller than 1)
